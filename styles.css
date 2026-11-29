@@ -1,25 +1,3 @@
-/* ============================================================================
-   Portfolio v1 — feuille de style
-   ----------------------------------------------------------------------------
-   Organisation du fichier, dans l'ordre :
-     1. Variables de couleur   — thème sombre par défaut, clair en surcharge
-     2. Base                   — remise à zéro, typographie, sections
-     3. Header                 — logo, navigation, bouton de thème
-     4. Hero                   — grand titre en pleine hauteur d'écran
-     5. Cartes de projets      — la grille et ses cartes
-     6. Section à propos
-     7. Formulaire de contact
-     8. Responsive mobile      — le gros du travail est ici
-     9. Transitions entre pages
-    10. Archive                — blocs gris et bandeau, propres à cette copie
-
-   Deux thèmes : le sombre est l'état de base, le clair vient le surcharger
-   via :root[data-theme="light"]. Toutes les couleurs passent par des
-   variables, donc un thème ne redéfinit que les variables, jamais les règles.
-
-   Polices : Playfair Display pour les titres, DM Sans pour le texte.
-   ============================================================================ */
-
 *,
 *::before,
 *::after {
@@ -28,8 +6,6 @@
   padding: 0;
 }
 
-/* variables de couleur — thème sombre par défaut, le clair est plus bas
-   dans le bloc [data-theme="light"] */
 :root {
   --bg: #0a0a0a;
   --surface: #111111;
@@ -65,7 +41,6 @@
 
 html {
   scroll-behavior: smooth;
-  /* décale les ancres pour qu'elles ne passent pas sous le header fixe */
   scroll-padding-top: 7rem;
 }
 
@@ -118,7 +93,6 @@ section {
   font-style: italic;
 }
 
-/* ===== header : logo, nav, bouton thème ===== */
 .site-header {
   position: fixed;
   z-index: 100;
@@ -218,7 +192,6 @@ section {
   background: currentColor;
 }
 
-/* ===== hero : grand titre en pleine hauteur d'écran ===== */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -375,7 +348,6 @@ section {
   animation: scroll-pulse 2s ease-in-out infinite;
 }
 
-/* ===== cartes de projets ===== */
 .proj-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -649,7 +621,6 @@ section {
   text-transform: uppercase;
 }
 
-/* ===== section à propos ===== */
 .about-inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -699,7 +670,6 @@ section {
   color: #52525b;
 }
 
-/* ===== formulaire de contact ===== */
 .contact-sec {
   background: var(--surface);
   border-top: 1px solid var(--border);
@@ -925,22 +895,16 @@ footer {
   }
 }
 
-/* ===== responsive mobile — le gros du travail est ici ===== */
 @media (max-width: 768px) {
   .site-header {
     top: 10px;
     width: calc(100% - 20px);
-    /* la marque prend la colonne elastique et reste a gauche ; le bouton
-       theme et le menu se rangent a droite, comme sur le bureau */
     grid-template-columns: 1fr auto auto;
-    /* l'ecart de 1.5rem du bureau mangeait la place du nom */
     gap: 0.5rem;
     padding-right: 0.5rem;
     padding-left: 0.75rem;
   }
 
-  /* le nom doit tenir en entier : on reduit la typo et le logo plutot que
-     de couper avec des points de suspension */
   .brand {
     font-size: 0.8rem;
     gap: 0.45rem;
@@ -964,9 +928,6 @@ footer {
   .site-nav {
     position: absolute;
     top: calc(100% + 8px);
-    /* le menu s'aligne sous le bouton burger, a droite. Sans justify-self,
-       le « center » de la version bureau s'appliquait encore et le panneau
-       flottait au milieu de la barre. */
     right: 0;
     left: auto;
     justify-self: end;
@@ -1041,8 +1002,6 @@ footer {
     padding: 0 1.5rem;
   }
 
-  /* .theme-toggle n'a plus d'ordre force : avec order:-1 il occupait la
-     colonne 1fr et repoussait la marque et le menu tout a droite. */
 }
 
 @media (max-width: 480px) {
@@ -1105,21 +1064,17 @@ footer {
   transform: rotate(90deg) scale(0.8);
 }
 
-/* transitions custom entre les pages (voir script.js pour la partie JS) */
 @supports (view-transition-name: none) {
-  /* Animation par défaut du root */
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 350ms;
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  /* Fade out de l'ancienne page */
   ::view-transition-old(root) {
     animation-name: fade-out-slide;
   }
 
-  /* Fade in + slide de la nouvelle page */
   ::view-transition-new(root) {
     animation-name: fade-in-slide;
   }
@@ -1147,15 +1102,12 @@ footer {
   }
 }
 
-/* Fallback pour navigateurs sans View Transitions API */
 @supports not (view-transition-name: none) {
   body {
     transition: opacity 0.3s ease;
   }
 }
 
-/* tres petits telephones (iPhone SE et assimiles) : le nom complet ne tient
-   plus a 0.8rem, le bouton menu venait mordre dessus */
 @media (max-width: 360px) {
   .site-header {
     gap: 0.35rem;
@@ -1172,12 +1124,6 @@ footer {
   }
 }
 
-
-/* ============================================================
-   Archive : contenus de demonstration
-   Les vignettes n'ont plus d'image, ce sont des blocs gris qui
-   reprennent exactement la boite de .proj-thumb (16/10).
-   ============================================================ */
 
 .proj-thumb.is-placeholder {
   background: #4a4a4a;
@@ -1209,13 +1155,10 @@ footer {
   border-top-color: #e3e3e8;
 }
 
-/* la barre d'archive ne doit pas masquer la fin de page */
 body {
   padding-bottom: 4.5rem;
 }
 
-/* Focus clavier : un contour visible sur tout ce qu'on atteint avec Tab.
-   :focus-visible ne s'affiche pas au clic souris, seulement au clavier. */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
