@@ -6,7 +6,7 @@ maquette qui m'a servi à apprendre la mise en page en CSS.
 
 ![Aperçu de la page projets](apercu.webp)
 
-**En ligne :** https://dunandchatellet.fr/portfolio-v1/
+Plus en ligne : pour la voir, télécharger le dépôt et ouvrir `index.html`.
 
 ## Contenu d'exemple
 
@@ -28,8 +28,8 @@ https://dunandchatellet.fr/
 | `script.js` | Menu, thème, compteur d'années, transitions de page |
 | `image/` | Le logo |
 
-Pas de dépendance, pas d'outil de build, pas de framework : trois fichiers et
-deux polices Google Fonts. Il suffit d'ouvrir `index.html` dans un navigateur.
+Pas de dépendance, pas d'outil de build, pas de framework : quatre fichiers et
+deux polices (DM Sans et Playfair Display) rangées dans `fonts/`. Il suffit d'ouvrir `index.html` dans un navigateur.
 
 ## Ce que j'ai appris en le faisant
 
